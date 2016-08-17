@@ -10,7 +10,7 @@ OK, ok.  View source [here](https://trinket.io/publisher-tools) for some example
 
 ## How To: A Basic Python Trinket
 
-Basically, you need to insert a version of the following script and iframe tag, followed bythe code-to-be-trinketized in an HTML comment:
+Basically, you need to insert a version of the following script and iframe tag, followed by the code-to-be-trinketized in an HTML comment:
 
 ```html
 <script type="text/javascript">(function(d,l,s,i,c){function n(e){e=e.nextSibling;return (!e||e.nodeType!=3)?e:n(e);};function r(f){/in/.test(d.readyState) ? setTimeout(function(){r(f);},9):f()};l=d.getElementsByTagName('script');s=l[l.length-1];r(function(){i=n(s),c=n(i);i.setAttribute('src','https://trinket.io/tools/1.0/jekyll/embed/python#code='+encodeURIComponent(c.nodeValue.replace(/^\s+|\s+$/g,'')));});})(document)</script><iframe width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe><!--
@@ -20,9 +20,9 @@ print("your python code goes here")
 -->
 ```
 
-Github doesn't support our embeds but the code above will produce [this iframe](https://trinket.io/embed/python/4c3a0c36e8) when loaded on your page. Congrats! You've added trinket publisher tools to your website.
+Github doesn't support displaying our embeds in-line but the code above will produce [this iframe](https://trinket.io/embed/python/4c3a0c36e8) when loaded on your page. Congrats! You've added trinket publisher tools to your website.
 
-If you're creating a static site yourself, you may have all that you need.  Just use the script above and insert the code you want to be interactive into the comment. 
+If you're the only one making publisher tools trinkets, you may have all that you need.  Just use the script above and insert the code you want to be interactive into the comment. Read the next section if you're supporting users or skip down for more trinket types and advanced options.
 
 ## Supporting users with Preprocessing or Templates
 
