@@ -30,25 +30,19 @@ If you're supporting users who need to be able to create trinkets (or want some 
 
 This can be particularly elegant if you use markdown on your site. If your website uses markdown for content, we recommend preprocessing the markdown (or extending your markdown parser to do the equivalent) when it encounters this syntax:
 
-~~~~~
+<pre>
 ```python.trinket
 print("your python code goes here")
 ```
-~~~~~
+</pre>
 
-Here's an example of this convention to create an HTML trinket (see also the HTML version of the script below):
-
-~~~~~
-```html.trinket
-<body>
-   <p>I love the Web.</p>
-</body>
-```
-~~~~~
+To support other trinket types with this syntax, replace `python.trinket` with `html.trinket` to change trinket types (see also Other Trinket Types below).
 
 This should be intuitive syntax for most markdown users since they just add `.trinket` to the language declaration that you probably already use to support syntax highlighting.
 
 If your user content isn't in markdown or the solution above isn't for you, just collect the user's code then insert it in between the script and close comment tag via templates or however is most convenient in your app.
+
+Another way to get fancy would be to adjust the iframe height based on user input or an automatic analysis of the length of the code.  Style points for sure, but you're on your own for that logic.
 
 **Important Note:** The code inside the comment should be indented as you'd like it to display in the trinket.  If you're using a template to insert the code, make sure your `{{ include }}` tag is totally un-indented.  If you're using a pre-processor for markdown you probably won't need to do anything beyond ensuring extra indentation is not added.
 
