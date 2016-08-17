@@ -9,7 +9,7 @@ Trinket publisher tools is a service that takes hashed code and returns a trinke
 Basically, you need to insert a version of the following script before the code to be trinketized, followed by a closed comment:
 
 ```html
-<script type="text/javascript">(function(d,l,s,i,c){function n(e){e=e.nextSibling;return (!e||e.nodeType!=3)?e:n(e);};function r(f){/in/.test(d.readyState) ? setTimeout(function(){r(f);},9):f()};l=d.getElementsByTagName('script');s=l[l.length-1];r(function(){i=n(s),c=n(i);i.setAttribute('data-src','https://trinket.io/tools/1.0/jekyll/embed/python#code='+encodeURIComponent(c.nodeValue.replace(/^\s+|\s+$/g,'')));});})(document)</script><iframe width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" class="lazyload" allowfullscreen></iframe><!--
+<script type="text/javascript">(function(d,l,s,i,c){function n(e){e=e.nextSibling;return (!e||e.nodeType!=3)?e:n(e);};function r(f){/in/.test(d.readyState) ? setTimeout(function(){r(f);},9):f()};l=d.getElementsByTagName('script');s=l[l.length-1];r(function(){i=n(s),c=n(i);i.setAttribute('src','https://trinket.io/tools/1.0/jekyll/embed/python#code='+encodeURIComponent(c.nodeValue.replace(/^\s+|\s+$/g,'')));});})(document)</script><iframe width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe><!--
 
 print("your python code goes here")
 
@@ -41,7 +41,7 @@ In addition to our basic Python trinkets, our publisher tools support HTML and G
 **HTML**
 
 ```html
-<script type="text/javascript">(function(d,l,s,i,c){function n(e){e=e.nextSibling;return (!e||e.nodeType!=3)?e:n(e);};function r(f){/in/.test(d.readyState) ? setTimeout(function(){r(f);},9):f()};l=d.getElementsByTagName('script');s=l[l.length-1];r(function(){i=n(s),c=n(i);i.setAttribute('data-src','https://trinket.io/tools/1.0/jekyll/embed/html#code='+encodeURIComponent(c.nodeValue.replace(/^\s+|\s+$/g,'')));});})(document)</script><iframe width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" class="lazyload" allowfullscreen></iframe><!--
+<script type="text/javascript">(function(d,l,s,i,c){function n(e){e=e.nextSibling;return (!e||e.nodeType!=3)?e:n(e);};function r(f){/in/.test(d.readyState) ? setTimeout(function(){r(f);},9):f()};l=d.getElementsByTagName('script');s=l[l.length-1];r(function(){i=n(s),c=n(i);i.setAttribute('src','https://trinket.io/tools/1.0/jekyll/embed/html#code='+encodeURIComponent(c.nodeValue.replace(/^\s+|\s+$/g,'')));});})(document)</script><iframe width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" class="lazyload" allowfullscreen></iframe><!--
 
 <body>
   <p>This is your HTML Trinket.</p>
@@ -52,19 +52,50 @@ In addition to our basic Python trinkets, our publisher tools support HTML and G
 **Glowscript**
 
 ```html
-<script type="text/javascript">(function(d,l,s,i,c){function n(e){e=e.nextSibling;return (!e||e.nodeType!=3)?e:n(e);};function r(f){/in/.test(d.readyState) ? setTimeout(function(){r(f);},9):f()};l=d.getElementsByTagName('script');s=l[l.length-1];r(function(){i=n(s),c=n(i);i.setAttribute('data-src','https://trinket.io/tools/1.0/jekyll/embed/glowscript#code='+encodeURIComponent(c.nodeValue.replace(/^\s+|\s+$/g,'')));});})(document)</script><iframe width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" class="lazyload" allowfullscreen></iframe><!--
+<script type="text/javascript">(function(d,l,s,i,c){function n(e){e=e.nextSibling;return (!e||e.nodeType!=3)?e:n(e);};function r(f){/in/.test(d.readyState) ? setTimeout(function(){r(f);},9):f()};l=d.getElementsByTagName('script');s=l[l.length-1];r(function(){i=n(s),c=n(i);i.setAttribute('src','https://trinket.io/tools/1.0/jekyll/embed/glowscript#code='+encodeURIComponent(c.nodeValue.replace(/^\s+|\s+$/g,'')));});})(document)</script><iframe width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe><!--
 
-<body>
-  <p>This is your HTML Trinket.</p>
-</body>
+# GlowScript 1.1 VPython
+
+scene.caption.text("""Right button drag or Ctrl-drag to rotate "camera" to view scene.
+Middle button or Alt-drag to drag up or down to zoom in or out.
+  On a two-button mouse, middle is left + right.
+Touch screen: pinch/extend to zoom, swipe or two-finger rotate.""")
+
+side = 4.0
+thk = 0.3
+s2 = 2*side - thk
+s3 = 2*side + thk
+
+wallR = box (pos=vector( side, 0, 0), size=vector(thk, s2, s3),  color = color.red)
+wallL = box (pos=vector(-side, 0, 0), size=vector(thk, s2, s3),  color = color.red)
+wallB = box (pos=vector(0, -side, 0), size=vector(s3, thk, s3),  color = color.blue)
+wallT = box (pos=vector(0,  side, 0), size=vector(s3, thk, s3),  color = color.blue)
+wallBK = box(pos=vector(0, 0, -side), size=vector(s2, s2, thk), color = vector(0.7,0.7,0.7))
+
+ball = sphere (color = color.green, radius = 0.4, make_trail=True, retain=200)
+ball.mass = 1.0
+ball.p = vector (-0.15, -0.23, +0.27)
+
+side = side - thk*0.5 - ball.radius
+
+dt = 0.3
+while True:
+  rate(200)
+  ball.pos = ball.pos + (ball.p/ball.mass)*dt
+  if not (side > ball.pos.x > -side):
+    ball.p.x = -ball.p.x
+  if not (side > ball.pos.y > -side):
+    ball.p.y = -ball.p.y
+  if not (side > ball.pos.z > -side):
+    ball.p.z = -ball.p.z
 -->
 ```
 
-## Advanced
+## Advanced: Query Strings
 
-Our urls support several query string parameters that you can add in between the language and anchor components.  You can either pick a set of global settings to include in all your publisher tools trinkets or include these dynamically with fancy logic.
+Our urls support several query string parameters that you can add in between the language and anchor components of the iframe's `src` URL.  You can either pick one set of global settings and include this in all your publisher tools trinkets or include these dynamically with fancy logic (based, for instance, on user input in a visual editor or some markdown-like markup for users to tell your preprocessor which version of the script to use).  We use these on [trinket books](https://books.trinket.io) to allow authors to choose from console-style python trinkets and script-style python trinkets.
 
-All trinkets
+**All trinkets**
 
 * `?start=result` - Automatically run the trinket when it loads
 
@@ -72,17 +103,32 @@ All trinkets
 
 * `?toggleCode=true` - display only the code or the output.  This is the responsive default when the iframe is narrow.
 
-Python trinkets 
+**Python trinkets only**
 
 * `?runMode=console` - Run the trinket in console mode, providing an interactive prompt at the end, similar to running a script with `python -i`
 
 * `?runOption=run` `?runOption=console` - limit the user's options to either normal runs or console runs only.  By default both are available via a dropdown
 
-
 **Example URLs**
 
 * `https://trinket.io/tools/1.0/jekyll/embed/python?toggleCode=true&runOption=console&runMode=console#...` A python trinket that lets users toggle between code and output, only allows Console runs, and starts in console run mode.
 * `https://trinket.io/tools/1.0/jekyll/embed/html?start=result&outputOnly=true#...` A HTML trinket that only shows output, hiding the code, and runs when loaded.
+
+## Advanced: Lazyloading
+
+If you have many trinkets on a long page, it may be convenient to only load them as they scroll into view.  To do this, we recommend [lazysizes.js](https://cdnjs.com/libraries/lazysizes).  Lazysizes expects a `data-src` attribute on lazily loaded iframes and a special class, then loads the iframe when it scrolls into view.  
+
+To do this, you'll need to include `lazysizes.min.js` on your page and modify the scripts above, replacing the `src` with `data-src` and add `class="lazyload"` to the iframe.  Here is an example of this setup with the Python example:
+
+```html
+<script type="text/javascript">(function(d,l,s,i,c){function n(e){e=e.nextSibling;return (!e||e.nodeType!=3)?e:n(e);};function r(f){/in/.test(d.readyState) ? setTimeout(function(){r(f);},9):f()};l=d.getElementsByTagName('script');s=l[l.length-1];r(function(){i=n(s),c=n(i);i.setAttribute('data-src','https://trinket.io/tools/1.0/jekyll/embed/python#code='+encodeURIComponent(c.nodeValue.replace(/^\s+|\s+$/g,'')));});})(document)</script><iframe width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" class="lazyload" allowfullscreen></iframe><!--
+
+print("your python code goes here")
+
+-->
+```
+
+`lazysizes.js` should add `display: none` to the iframe, then remove this and set the iframe's `src` to the value of `data-src` when the user scrolls the iframe into view.  Depending on how and when you load lazysizes, you may also want to add `.lazyload { display: none }` to your CSS.  You can see an example of this in action in a chapter of our [trinket books](https://books.trinket.io/pfe/02-variables.html).
 
 ## Thanks! Questions?
 
