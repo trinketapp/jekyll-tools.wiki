@@ -2,11 +2,15 @@ Welcome!  This wiki page details how to incorporate Trinket publisher tools into
 
 ## Overview
 
-Trinket publisher tools is a service that takes hashed code and returns a trinket iframe containing that code, allowing publishers to create trinkets without touching our database.  We do this with a script that reads code from an HTML comment, sends all the relevant data to our servers by updating the `src` of an iframe to contain the hashed code.
+Trinket publisher tools is a lightweight service that takes code from inside an HTML comment and returns a trinket iframe containing that code, allowing publishers to create trinkets without touching our database.  We do this with a script that reads code from an HTML comment, sends all the relevant data to our servers by updating the `src` of an iframe, and then returns an iframe with everything your site visitors need to run and edit the code.
 
-## How To
+## Show Me Some Examples Already
 
-Basically, you need to insert a version of the following script before the code to be trinketized, followed by a closed comment:
+OK, ok.  View source [here](https://trinket.io/publisher-tools) for some examples of publisher tools trinkets in action.
+
+## How To: A Basic Python Trinket
+
+Basically, you need to insert a version of the following script and iframe tag, followed bythe code-to-be-trinketized in an HTML comment:
 
 ```html
 <script type="text/javascript">(function(d,l,s,i,c){function n(e){e=e.nextSibling;return (!e||e.nodeType!=3)?e:n(e);};function r(f){/in/.test(d.readyState) ? setTimeout(function(){r(f);},9):f()};l=d.getElementsByTagName('script');s=l[l.length-1];r(function(){i=n(s),c=n(i);i.setAttribute('src','https://trinket.io/tools/1.0/jekyll/embed/python#code='+encodeURIComponent(c.nodeValue.replace(/^\s+|\s+$/g,'')));});})(document)</script><iframe width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe><!--
@@ -16,13 +20,15 @@ print("your python code goes here")
 -->
 ```
 
-Github doesn't support our embeds but the code above will produce [this iframe](https://trinket.io/embed/python/4c3a0c36e8) when loaded on your page. Congrats! You've added trinket to your website.
+Github doesn't support our embeds but the code above will produce [this iframe](https://trinket.io/embed/python/4c3a0c36e8) when loaded on your page. Congrats! You've added trinket publisher tools to your website.
 
 If you're creating a static site yourself, you may have all that you need.  Just use the script above and insert the code you want to be interactive into the comment. 
 
 ## Supporting users with Preprocessing or Templates
 
-If you're supporting users who need to be able to create trinkets, you'll need to dynamically insert this script. If your website is built on a markdown proccessor, we recommend preprocessing the markdown (or extending your markdown parser to insert the trinket publisher tools script to produce the above script and comment when it encounters this markdown code:
+If you're supporting users who need to be able to create trinkets (or want some sugar for doing this yourself), you'll need to dynamically insert this script around the code. 
+
+This can be particularly elegant if you use markdown on your site. If your website uses markdown for content, we recommend preprocessing the markdown (or extending your markdown parser to do the equivalent) when it encounters this syntax:
 
 ~~~~~
 ```python.trinket
@@ -30,13 +36,23 @@ print("your python code goes here")
 ```
 ~~~~~
 
-This should be intuitive for most markdown users since they just add `.trinket` to the language declaration that you probably already use to support syntax highlighting.
+Here's an example of this convention to create an HTML trinket (see also the HTML version of the script below):
+
+~~~~~
+```html.trinket
+<body>
+   <p>I love the Web.</p>
+</body>
+```
+~~~~~
+
+This should be intuitive syntax for most markdown users since they just add `.trinket` to the language declaration that you probably already use to support syntax highlighting.
 
 If your user content isn't in markdown or the solution above isn't for you, just collect the user's code then insert it in between the script and close comment tag via templates or however is most convenient in your app.
 
 **Important Note:** The code inside the comment should be indented as you'd like it to display in the trinket.  If you're using a template to insert the code, make sure your `{{ include }}` tag is totally un-indented.  If you're using a pre-processor for markdown you probably won't need to do anything beyond ensuring extra indentation is not added.
 
-## Other trinket types
+## Supporting other trinket types
 
 In addition to our basic Python trinkets, our publisher tools support HTML and Glowscript trinkets.  To utilize those, use the following versions of the script:
 
@@ -93,9 +109,11 @@ while True:
 -->
 ```
 
+These versions simply utilize a slightly different API endpoint in the `src` to return the other trinket types.  The rest of the code is identical.
+
 ## Advanced: Query Strings
 
-Our urls support several query string parameters that you can add in between the language and anchor components of the iframe's `src` URL.  You can either pick one set of global settings and include this in all your publisher tools trinkets or include these dynamically with fancy logic (based, for instance, on user input in a visual editor or some markdown-like markup for users to tell your preprocessor which version of the script to use).  We use these on [trinket books](https://books.trinket.io) to allow authors to choose from console-style python trinkets and script-style python trinkets.
+Trinkets are very flexible, and you can utilize query strings to further customize your visitors' experience. You can either pick one set of global settings and include this in all your publisher tools trinkets or include these dynamically with fancy logic (based, for instance, on user input in a visual editor or some custom markdown-like markup for users to tell your preprocessor/template which version of the script to use).  We use these on [trinket books](https://books.trinket.io) to allow authors to choose from console-style python trinkets and script-style python trinkets.
 
 **All trinkets**
 
@@ -112,6 +130,8 @@ Our urls support several query string parameters that you can add in between the
 * `?runOption=run` `?runOption=console` - limit the user's options to either normal runs or console runs only.  By default both are available via a dropdown
 
 **Example URLs**
+
+To try these out, replace the URL up to the `#` in the examples above with the URL (also up to but not including the `#` below. 
 
 * `https://trinket.io/tools/1.0/jekyll/embed/python?toggleCode=true&runOption=console&runMode=console#...` A python trinket that lets users toggle between code and output, only allows Console runs, and starts in console run mode.
 * `https://trinket.io/tools/1.0/jekyll/embed/html?start=result&outputOnly=true#...` A HTML trinket that only shows output, hiding the code, and runs when loaded.
