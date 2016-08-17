@@ -34,6 +34,8 @@ This should be intuitive for most markdown users since they just add `.trinket` 
 
 If your user content isn't in markdown or the solution above isn't for you, just collect the user's code then insert it in between the script and close comment tag via templates or however is most convenient in your app.
 
+**Important Note:** The code inside the comment should be indented as you'd like it to display in the trinket.  If you're using a template to insert the code, make sure your `{{ include }}` tag is totally un-indented.  If you're using a pre-processor for markdown you probably won't need to do anything beyond ensuring extra indentation is not added.
+
 ## Other trinket types
 
 In addition to our basic Python trinkets, our publisher tools support HTML and Glowscript trinkets.  To utilize those, use the following versions of the script:
@@ -130,7 +132,27 @@ print("your python code goes here")
 
 `lazysizes.js` should add `display: none` to the iframe, then remove this and set the iframe's `src` to the value of `data-src` when the user scrolls the iframe into view.  Depending on how and when you load lazysizes, you may also want to add `.lazyload { display: none }` to your CSS.  You can see an example of this in action in a chapter of our [trinket books](https://books.trinket.io/pfe/02-variables.html).
 
+## Advanced: Multiple files
+
+Trinket Publisher tools supports multiple files.  The syntax for this is below.
+
+```html
+<script type="text/javascript">(function(d,l,s,i,c){function n(e){e=e.nextSibling;return (!e||e.nodeType!=3)?e:n(e);};function r(f){/in/.test(d.readyState) ? setTimeout(function(){r(f);},9):f()};l=d.getElementsByTagName('script');s=l[l.length-1];r(function(){i=n(s),c=n(i);i.setAttribute('src','https://trinket.io/tools/1.0/jekyll/embed/html?start=result&toggleCode=true#code='+encodeURIComponent(c.nodeValue.replace(/^\s+|\s+$/g,'')));});})(document)</script><iframe width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" class="lazyload" allowfullscreen></iframe><!--
+
+<body>
+  <p>This is your auto-run HTML Trinket. Click the pencil icon to view the code, then press Run to view the output again.</p>
+  <p>Here is a <a href="page.html">link</a> to another file in this trinket. You will see "page.html" in the source.</p>
+</body>
+
+----{page.html}----
+<body>
+  <p>Nice! A new file.  Click <a href="index.html">here</a> to return to index.html.</p>
+</body>
+-->
+```
+
+The key components of this are exactly four hyphens surrounding the filename: `----{filename.txt}----`.  This syntax is most commonly used to add css and js files to HTML trinkets, .py files to python trinkets, and text files to either type of trinket.  But it can add essentially any plaintext file type such as csv data files to a trinket.
+
 ## Thanks! Questions?
 
-Our publisher tools technology helps make free coding education content more engaging for readers and more fun for authors.  It also helps us reach our target user base!  If you have any questions
-
+Our publisher tools technology helps make free coding education content more engaging for readers and more fun for authors.  It also helps us reach our target user base!  If you have any questions, don't hesitate to [get in touch](mailto:publishers@trinket.io).
